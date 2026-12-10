@@ -3,6 +3,7 @@
 Pierwszy lokalny szkielet kontroli księgowej dla:
 
 - **Feigin Electric Andrii Charnosh - JDG Polska**;
+- **Feigin Electric Sp. z o.o. - Polska**;
 - **Feigin Electric Co Ltd - Tajlandia**;
 - okresu od stycznia 2026.
 
@@ -25,6 +26,8 @@ python3 -m unittest discover -s tests -v
 ## Zakres i ograniczenia
 
 - Rejestr obejmuje syntetyczne wpisy dokumentów, należności, zobowiązań, płatności i brakujących materiałów.
+- Trzy podmioty są odrębne również wtedy, gdy JDG i Sp. z o.o. mają tę samą walutę PLN; identyfikatory rekordów muszą pozostać unikalne.
+- Sp. z o.o. została dodana do danych demonstracyjnych. Nie oznacza to potwierdzenia jej numerów rejestrowych, statusu podatkowego ani połączenia z księgowością.
 - Każdy wpis ma podmiot, walutę, źródło i status weryfikacji.
 - Podsumowania nie łączą walut. Do wspólnego przeliczenia potrzebne są jawny kurs FX i data kursu.
 - Wpisy mające status `requires_accountant_decision` wymagają ustalenia z księgowym.
@@ -33,4 +36,4 @@ python3 -m unittest discover -s tests -v
 
 ## Przed podłączeniem rzeczywistych danych
 
-Trzeba uzgodnić z księgowym zasady podatkowe obu podmiotów, okresy i statusy dokumentów, źródła dowodowe, kursy walut z datami oraz politykę rozliczania płatności. Następnie można zaprojektować bezpieczne mapowanie Fakturownia -> JDG, uwierzytelnianie i synchronizację tylko po akceptacji.
+Trzeba uzgodnić z księgowym zasady podatkowe wszystkich trzech podmiotów, okresy i statusy dokumentów, źródła dowodowe, kursy walut z datami oraz politykę rozliczania płatności. Następnie można zaprojektować bezpieczne mapowanie Fakturownia -> JDG, uwierzytelnianie i synchronizację tylko po akceptacji.
